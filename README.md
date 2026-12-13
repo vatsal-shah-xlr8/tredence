@@ -23,14 +23,32 @@ python scripts/download_fashion_mnist.py
 
 The downloader verifies SHA-256 checksums for all four official Fashion-MNIST files. For an offline run, pass your local dataset directory with `--fashion-mnist-dir`. Training and inference use NumPy and the standard library. Matplotlib generates the plots. Scikit-learn is allowed only for loading a standard dataset and is unused here.
 
-| Run | One command |
-| --- | --- |
-| **Part 1 · Finite-difference gradient checks** | `python -m unittest discover -s tests -p 'test_autodiff.py' -v` |
-| **Part 1 · Masking and revival checks** | `python -m unittest discover -s tests -p 'test_pruning.py' -v` |
-| **Part 2 · Fashion-MNIST training** | `python -m sparseml.train.fashion_mnist --fashion-mnist-dir data/fashion_mnist` |
-| **Part 3 · Gradual self-pruning** | `python -m sparseml.train.pruned_fashion_mnist --fashion-mnist-dir data/fashion_mnist` |
-| **Part 4 · Pareto sweep and plot** | `python -m sparseml.train.pareto --fashion-mnist-dir data/fashion_mnist && python scripts/plot_pareto.py results/fashion_mnist/pareto/sparsity_accuracy.csv` |
-| **Everything · Tests, experiments, and charts** | `sh scripts/reproduce.sh` |
+## Run a command and find its output
+
+Each experiment writes the raw metrics and automatically renders a PNG beside them. The links below open the saved reference outputs. Re-running a command writes a fresh CSV and PNG to its output location.
+
+| Run | Command | Where to see the output |
+| --- | --- | --- |
+| Download dataset | `python scripts/download_fashion_mnist.py` | The terminal reports checksum verification. Files go to `data/fashion_mnist/`. |
+| Compare hand-calculated values | `python checking.py` | The terminal prints the forward result and weight gradients. |
+| **Part 1 · Gradient checks** | `python -m unittest discover -s tests -p 'test_autodiff.py' -v` | Test names and pass/fail status in the terminal. |
+| Part 1 · Masking and revival | `python -m unittest discover -s tests -p 'test_pruning.py' -v` | Masking and revival test results in the terminal. |
+| Part 2 · Spiral baseline | `python -m sparseml.train` | Initial and final metrics in the terminal. [CSV](results/spiral/learning_curve.csv) · [Chart](results/spiral/learning_curve.png) |
+| **Part 2 · Fashion-MNIST** | `python -m sparseml.train.fashion_mnist --fashion-mnist-dir data/fashion_mnist` | Official test accuracy and initial/final epoch metrics in the terminal. [CSV](results/fashion_mnist/dense_baseline/learning_curve.csv) · [Chart](results/fashion_mnist/dense_baseline/learning_curve.png) |
+| **Part 3 · Self-pruning** | `python -m sparseml.train.pruned_fashion_mnist --fashion-mnist-dir data/fashion_mnist` | Test accuracy and sparsity for each method in the terminal. [Summary and three learning curves](results/fashion_mnist/part3/) |
+| **Part 4 · Pareto sweep and plot** | `python -m sparseml.train.pareto --fashion-mnist-dir data/fashion_mnist` | Accuracy and sparsity for each setting in the terminal. [CSV](results/fashion_mnist/pareto/sparsity_accuracy.csv) · [Chart](results/fashion_mnist/pareto/sparsity_accuracy.png) |
+| Part 4 · Inference cost | `python -m sparseml.train.benchmark_sparse --fashion-mnist-dir data/fashion_mnist` | Prediction parity and output folder in the terminal. [CSV](results/fashion_mnist/inference_cost/cost.csv) · [Chart](results/fashion_mnist/inference_cost/cost.png) |
+| Part 4 · Paired seeds | `python -m sparseml.train.compare_seeds --fashion-mnist-dir data/fashion_mnist` | Per-seed test accuracy and comparison statistics in the terminal. [CSV](results/fashion_mnist/baseline_comparison/paired_accuracy.csv) · [Chart](results/fashion_mnist/baseline_comparison/paired_accuracy.png) |
+| Single-weight removal check | `python -m sparseml.train.fidelity --fashion-mnist-dir data/fashion_mnist` | Per-layer rank correlations in the terminal. [CSV](results/fashion_mnist/score_fidelity/single_removals.csv) · [Chart](results/fashion_mnist/score_fidelity/single_removals.png) |
+| **Everything** | `sh scripts/reproduce.sh` | All logs in the terminal. Fresh CSVs, JSON summaries, and PNGs in `results/reproduced/`. |
+
+### Redraw charts from existing results
+
+```sh
+sh scripts/plot_results.sh
+```
+
+Experiment commands already generate charts. Use this standalone command to redraw saved metrics without training again. To redraw a separate reproduction, run `sh scripts/plot_results.sh results/reproduced`. See the [results index](results/README.md) for direct links to all nine CSV and PNG pairs.
 
 The full script fixes CPU thread limits, uses explicit seeds, and writes to the separate `results/reproduced/` directory. The baseline and sweep use seed **7**. The paired comparison uses seeds **10–19** and bootstrap seed **2026**. Latency is measured again on each run and varies by machine.
 

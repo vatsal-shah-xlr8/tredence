@@ -11,6 +11,7 @@ from ..nn.layers import Linear, fashion_mlp
 from ..prune.criteria import fisher_scores
 from .datasets import load_fashion_mnist
 from .loop import evaluate, fit
+from .reporting import draw_chart
 
 
 def ranks(values):
@@ -90,7 +91,8 @@ def run(data_dir, output):
         "baseline_validation_loss": baseline, "correlations": correlations,
     }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2), flush=True)
+    draw_chart("score_fidelity", output / "summary.json")
 
 
 def main():

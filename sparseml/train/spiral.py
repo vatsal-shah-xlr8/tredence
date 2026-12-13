@@ -37,7 +37,7 @@ def main():
     args = parser.parse_args()
 
     history = train(args.seed, args.epochs, args.batch_size, args.learning_rate)
-    report_history(history, args.output)
+    report_history(history, args.output, title="Spiral classification")
 
 
 if __name__ == "__main__":

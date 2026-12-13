@@ -6,6 +6,7 @@ import numpy as np
 
 from ..engine.autodiff import Tensor, softmax_cross_entropy
 from ..nn.optim import Adam
+from .reporting import draw_chart
 
 
 def evaluate(model, dataset):
@@ -53,8 +54,8 @@ def fit(model, training, validation, rng, epochs, batch_size, learning_rate, *, 
     return history
 
 
-def report_history(history, output):
-    """Write the learning curve and print the initial and final metrics."""
+def report_history(history, output, *, title):
+    """Write the metrics and generate the companion learning curve chart."""
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=history[0], lineterminator="\n")
@@ -66,4 +67,5 @@ def report_history(history, output):
             f"train {row['train_loss']:.4f} / {row['train_accuracy']:.1%} | "
             f"validation {row['validation_loss']:.4f} / {row['validation_accuracy']:.1%}"
         )
-    print(f"Learning curve saved to {output}")
+    print(f"Learning curve saved to {output}", flush=True)
+    draw_chart("learning_curve", output, "--title", title)

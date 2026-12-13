@@ -11,6 +11,7 @@ import numpy as np
 from ..nn.layers import Linear
 from ..nn.sparse_inference import SparseLinear
 from .pruned_fashion_mnist import train_run, training_parser, validate_schedule
+from .reporting import draw_chart
 
 
 def measure_latency(paths, examples, warmup, repeats, calls):
@@ -109,7 +110,8 @@ def main():
     }
     (args.output_dir / "timing_samples.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(f"Test accuracy {correct / len(labels):.2%}, max logit error {max_error:.2e}")
-    print(f"Wrote inference cost evidence to {args.output_dir}")
+    print(f"Wrote inference cost evidence to {args.output_dir}", flush=True)
+    draw_chart("inference_cost", args.output_dir / "cost.csv")
 
 
 if __name__ == "__main__":

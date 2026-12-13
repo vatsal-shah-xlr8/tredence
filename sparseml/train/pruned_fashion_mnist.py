@@ -53,7 +53,7 @@ def run(method, args, sparsity, *, history_path=None):
     model, test, history = train_run(method, args, sparsity)
     test_loss, test_accuracy = evaluate(model, test)
     if history_path is not None:
-        report_history(history, history_path)
+        report_history(history, history_path, title=f"Fashion-MNIST Part 3: {method}")
     print(f"{method}: test accuracy {test_accuracy:.2%}, sparsity {history[-1]['sparsity']:.2%}")
     return {
         "test_loss": test_loss,

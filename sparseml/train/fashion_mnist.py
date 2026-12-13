@@ -28,7 +28,7 @@ def main():
     history = fit(model, training, validation, rng, args.epochs, args.batch_size, args.learning_rate)
     test_loss, test_accuracy = evaluate(model, test)
     print(f"Official test set | loss {test_loss:.4f} | accuracy {test_accuracy:.2%}")
-    report_history(history, args.output)
+    report_history(history, args.output, title="Fashion-MNIST dense baseline")
 
 
 if __name__ == "__main__":

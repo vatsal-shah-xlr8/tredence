@@ -126,7 +126,7 @@ Each run folder pairs its raw per-epoch CSV with a PNG. Accuracy and loss use th
 
 ![Fisher pruning on Fashion-MNIST showing loss, accuracy, and the gradual rise to 90% sparsity](results/fashion_mnist/part3/fisher/learning_curve.png)
 
-Training writes the CSVs. To redraw a chart after a run, pass the CSV to the Matplotlib plotting script. It writes the PNG beside the CSV.
+Each experiment command saves the CSV and generates its PNG beside it. To redraw the saved data with no training, run `sh scripts/plot_results.sh` or use the Matplotlib commands below.
 
 ```sh
 python scripts/plot_learning_curve.py results/fashion_mnist/part3/fisher/learning_curve.csv \
@@ -141,10 +141,9 @@ python scripts/plot_learning_curve.py results/fashion_mnist/part3/fisher/learnin
 
 ```sh
 python -m sparseml.train.pareto --fashion-mnist-dir data/fashion_mnist
-python scripts/plot_pareto.py results/fashion_mnist/pareto/sparsity_accuracy.csv
 ```
 
-The second command uses Matplotlib from the pinned environment. [Raw sweep CSV](results/fashion_mnist/pareto/sparsity_accuracy.csv) and [Pareto chart](results/fashion_mnist/pareto/sparsity_accuracy.png).
+The sweep command uses Matplotlib from the pinned environment. [Raw sweep CSV](results/fashion_mnist/pareto/sparsity_accuracy.csv) and [Pareto chart](results/fashion_mnist/pareto/sparsity_accuracy.png).
 
 | Target | Exact zeros | Achieved sparsity | Dense test accuracy | Magnitude test accuracy | Fisher test accuracy |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -180,7 +179,6 @@ The sparse path executes **90.0% fewer weight multiplications** and uses **79.6%
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m sparseml.train.benchmark_sparse \
   --fashion-mnist-dir data/fashion_mnist
-python scripts/plot_inference_cost.py results/fashion_mnist/inference_cost/cost.csv
 ```
 
 ## 8. Evidence 3 — Compare Fisher with magnitude across seeds
@@ -207,7 +205,6 @@ We recorded the claim and decision rule before running seeds 10–19. A gain of 
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m sparseml.train.compare_seeds \
   --fashion-mnist-dir data/fashion_mnist
-python scripts/plot_paired_pruning.py results/fashion_mnist/baseline_comparison/paired_accuracy.csv
 ```
 
 ## 10. Diagnostic — Does the score predict a single removal?
@@ -229,5 +226,4 @@ Spearman measures agreement in ranking, from −1 to +1, with tied values receiv
 ```sh
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m sparseml.train.fidelity \
   --fashion-mnist-dir data/fashion_mnist
-python scripts/plot_score_fidelity.py results/fashion_mnist/score_fidelity/summary.json
 ```

@@ -3,6 +3,7 @@
 import csv
 
 from .pruned_fashion_mnist import run, training_parser, validate_schedule
+from .reporting import draw_chart
 
 
 def main():
@@ -45,7 +46,8 @@ def main():
         writer = csv.DictWriter(file, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Raw sweep results saved to {destination}")
+    print(f"Raw sweep results saved to {destination}", flush=True)
+    draw_chart("pareto", destination)
 
 
 if __name__ == "__main__":

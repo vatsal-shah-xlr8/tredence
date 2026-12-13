@@ -14,6 +14,7 @@ TARGET = 0.90
 MATERIAL_GAIN_PP = 0.50
 BOOTSTRAP_REPLICATES = 50_000
 BOOTSTRAP_SEED = 2026
+from .reporting import draw_chart
 
 
 def compare(rows):
@@ -97,7 +98,8 @@ def main():
         "comparison": compare(rows),
     }
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps(summary["comparison"], indent=2))
+    print(json.dumps(summary["comparison"], indent=2), flush=True)
+    draw_chart("paired_pruning", args.output_dir / "paired_accuracy.csv")
 
 
 if __name__ == "__main__":
