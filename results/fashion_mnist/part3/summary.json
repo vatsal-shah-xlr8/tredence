@@ -11,6 +11,8 @@
   "results": {
     "dense": {
       "test_loss": 0.4347492969957735,
+      "test_examples": 10000,
+      "test_correct": 8451,
       "test_accuracy": 0.8451,
       "total_weights": 50816,
       "masked_weights": 0,
@@ -21,6 +23,8 @@
     },
     "magnitude": {
       "test_loss": 0.4482612402160372,
+      "test_examples": 10000,
+      "test_correct": 8421,
       "test_accuracy": 0.8421,
       "total_weights": 50816,
       "masked_weights": 45735,
@@ -31,6 +35,8 @@
     },
     "fisher": {
       "test_loss": 0.453812136784051,
+      "test_examples": 10000,
+      "test_correct": 8387,
       "test_accuracy": 0.8387,
       "total_weights": 50816,
       "masked_weights": 45735,

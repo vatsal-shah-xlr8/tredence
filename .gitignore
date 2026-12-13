@@ -7,3 +7,6 @@ __pycache__/
 
 /part-3-guide.docx
 /neural-network-beginner-guide.docx
+/data/fashion_mnist/
+/.mplconfig/
+/results/reproduced/

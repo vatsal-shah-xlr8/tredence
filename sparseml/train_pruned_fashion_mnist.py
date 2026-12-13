@@ -12,14 +12,14 @@ from .prune import cubic_budget, fisher_scores, prune_to_count
 from .training import evaluate, fit, report_history
 
 
-def run(method, args):
+def train_run(method, args, sparsity):
     # Recreate the Part 2 seed and RNG sequence in every arm.
     rng = np.random.default_rng(args.seed)
     training, validation, test = load_fashion_mnist(args.fashion_mnist_dir, rng)
     model = fashion_mlp(rng)
     weights = tuple(layer.weight for layer in model.layers if isinstance(layer, Linear))
     total = sum(weight.data.size for weight in weights)
-    target = int(np.ceil(args.sparsity * total)) if method != "dense" else 0
+    target = int(np.ceil(sparsity * total)) if method != "dense" else 0
     calibration_rng = np.random.default_rng(args.seed)
     indices = calibration_rng.choice(len(training[1]), size=512, replace=False)
     calibration = tuple(array[indices] for array in training)
@@ -45,37 +45,60 @@ def run(method, args):
 
     history = fit(model, training, validation, rng, args.epochs, args.batch_size,
                   args.learning_rate, after_epoch=after_epoch)
+    return model, test, history
+
+
+def run(method, args, sparsity, *, history_path=None):
+    model, test, history = train_run(method, args, sparsity)
     test_loss, test_accuracy = evaluate(model, test)
-    report_history(history, args.output_dir / method / "learning_curve.csv")
+    if history_path is not None:
+        report_history(history, history_path)
     print(f"{method}: test accuracy {test_accuracy:.2%}, sparsity {history[-1]['sparsity']:.2%}")
     return {
         "test_loss": test_loss,
+        "test_examples": len(test[1]),
+        "test_correct": round(test_accuracy * len(test[1])),
         "test_accuracy": test_accuracy,
-        "total_weights": total,
+        "total_weights": sum(layer.weight.data.size for layer in model.layers
+                             if isinstance(layer, Linear)),
         "masked_weights": history[-1]["masked_weights"],
         "exact_zero_weights": history[-1]["exact_zero_weights"],
         "sparsity": history[-1]["sparsity"],
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def training_parser(description, output_dir, *, seed=7):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--fashion-mnist-dir", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, default=Path("results/fashion_mnist/part3"))
-    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--output-dir", type=Path, default=Path(output_dir))
+    if seed is not None:
+        parser.add_argument("--seed", type=int, default=seed)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--first-prune", type=int, default=3)
     parser.add_argument("--last-prune", type=int, default=15)
+    return parser
+
+
+def validate_schedule(parser, args):
+    if not 1 <= args.first_prune < args.last_prune < args.epochs:
+        parser.error("Use 1 <= first-prune < last-prune < epochs to leave recovery time.")
+
+
+def main():
+    parser = training_parser(__doc__, "results/fashion_mnist/part3")
     parser.add_argument("--sparsity", type=float, default=0.90)
     args = parser.parse_args()
     if not 0 <= args.sparsity <= 1:
         parser.error("--sparsity must be between 0 and 1.")
-    if not 1 <= args.first_prune < args.last_prune < args.epochs:
-        parser.error("Use 1 <= first-prune < last-prune < epochs to leave recovery time.")
+    validate_schedule(parser, args)
 
-    results = {method: run(method, args) for method in ("dense", "magnitude", "fisher")}
+    results = {
+        method: run(method, args, args.sparsity,
+                    history_path=args.output_dir / method / "learning_curve.csv")
+        for method in ("dense", "magnitude", "fisher")
+    }
     dense_accuracy = results["dense"]["test_accuracy"]
     for row in results.values():
         row["accuracy_cost_pp"] = 100 * (dense_accuracy - row["test_accuracy"])

@@ -1,0 +1,5 @@
+path,batch_size,weight_multiplications_per_image,nonzero_weights,biases,array_payload_bytes,median_microseconds_per_batch,p10_microseconds_per_batch,p90_microseconds_per_batch,test_accuracy
+dense_zero_filled,1,50816,5081,74,407120,5.485415,5.444957,5.588958,0.8421
+sparse,1,5081,5081,74,83088,19.77396,19.672833999999998,20.029625,0.8421
+dense_zero_filled,128,50816,5081,74,407120,62.955415,62.593292,64.526126,0.8421
+sparse,128,5081,5081,74,83088,1060.285625,1034.124706,1297.2071689999998,0.8421

@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--output", type=Path,
-                        default=Path("results/fashion_mnist/learning_curve.csv"))
+                        default=Path("results/fashion_mnist/dense_baseline/learning_curve.csv"))
     args = parser.parse_args()
 
     rng = np.random.default_rng(args.seed)

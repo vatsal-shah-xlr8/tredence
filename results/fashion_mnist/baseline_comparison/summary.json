@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "seeds": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "target_sparsity": 0.9,
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "first_prune": 3,
+    "last_prune": 15,
+    "bootstrap_seed": 2026,
+    "bootstrap_replicates": 50000
+  },
+  "comparison": {
+    "magnitude_mean_accuracy_pct": 84.396,
+    "magnitude_sample_sd_pp": 0.20435263639111656,
+    "fisher_mean_accuracy_pct": 83.989,
+    "fisher_sample_sd_pp": 0.3051211052826209,
+    "mean_difference_pp": -0.4069999999999993,
+    "difference_sample_sd_pp": 0.38043980396962096,
+    "difference_95pct_bootstrap_ci_pp": [
+      -0.6419999999999974,
+      -0.19200000000000017
+    ],
+    "difference_one_sided_95pct_upper_pp": -0.22399999999999948,
+    "exact_two_sided_sign_flip_p": 0.0078125,
+    "fisher_wins": 1,
+    "ties": 0,
+    "material_gain_pp": 0.5,
+    "claim_supported": true
+  }
+}
