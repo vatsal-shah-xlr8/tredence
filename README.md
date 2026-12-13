@@ -1,4 +1,8 @@
-# NumPy autodiff with parameter masking
+# tredence
+
+Reverse Auto diff self pruning neural network
+
+## NumPy autodiff with parameter masking
 
 This project implements Part 1 using NumPy and the Python standard library. Scikit-learn may be used only to load a standard dataset. It is not used here. The tests use small arrays to isolate derivative and optimizer behavior.
 
