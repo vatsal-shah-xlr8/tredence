@@ -209,3 +209,25 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m sparseml.train.compare
   --fashion-mnist-dir data/fashion_mnist
 python scripts/plot_paired_pruning.py results/fashion_mnist/baseline_comparison/paired_accuracy.csv
 ```
+
+## 10. Diagnostic — Does the score predict a single removal?
+
+Train seed 7 for three dense epochs, the warm-up used before the first Part 3 cut. Estimate Fisher scores on 512 training examples. Choose 128 weights from each linear layer using seed 27. For each candidate, remove only that weight, measure the change in mean cross-entropy on all 2,000 validation examples, and restore the checkpoint before the next candidate. The official test set is outside this diagnostic.
+
+| Candidates | Magnitude Spearman | Fisher Spearman |
+| --- | ---: | ---: |
+| Hidden layer (128) | 0.153 | 0.013 |
+| Output layer (128) | 0.202 | 0.314 |
+| Pooled, equal count per layer (256) | 0.245 | 0.261 |
+
+Spearman measures agreement in ranking, from −1 to +1, with tied values receiving average ranks. Fisher's pooled edge was **0.016**, and the direction changed between layers. The pooled sample gives both layers equal representation even though the hidden matrix is much larger. This is a single-checkpoint diagnostic with no retraining between probes. It shows how scores rank these individual removals. The matched ten-seed run remains the evidence for removing many weights and then retraining.
+
+![Rank correlation between pruning scores and measured individual removal losses](results/fashion_mnist/score_fidelity/single_removals.png)
+
+[Raw single-removal measurements](results/fashion_mnist/score_fidelity/single_removals.csv) · [Summary](results/fashion_mnist/score_fidelity/summary.json)
+
+```sh
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m sparseml.train.fidelity \
+  --fashion-mnist-dir data/fashion_mnist
+python scripts/plot_score_fidelity.py results/fashion_mnist/score_fidelity/summary.json
+```

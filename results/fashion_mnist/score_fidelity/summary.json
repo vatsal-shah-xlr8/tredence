@@ -1,0 +1,27 @@
+{
+  "seed": 7,
+  "checkpoint_epoch": 3,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "candidate_seed": 27,
+  "calibration_examples": 512,
+  "evaluation_examples": 2000,
+  "baseline_validation_loss": 0.516450727887086,
+  "correlations": {
+    "hidden": {
+      "connections": 128,
+      "magnitude_spearman": 0.15271548419441436,
+      "fisher_spearman": 0.013017804003727377
+    },
+    "output": {
+      "connections": 128,
+      "magnitude_spearman": 0.2021442941214476,
+      "fisher_spearman": 0.3137987355714079
+    },
+    "pooled_equal_per_layer": {
+      "connections": 256,
+      "magnitude_spearman": 0.2448221470604585,
+      "fisher_spearman": 0.2609834890666746
+    }
+  }
+}

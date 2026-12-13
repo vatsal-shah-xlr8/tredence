@@ -8,5 +8,6 @@
 | Sparsity sweep | [CSV](fashion_mnist/pareto/sparsity_accuracy.csv) | [Chart](fashion_mnist/pareto/sparsity_accuracy.png) | Test accuracy across five budgets |
 | Inference cost | [CSV](fashion_mnist/inference_cost/cost.csv), [timings](fashion_mnist/inference_cost/timing_samples.json) | [Chart](fashion_mnist/inference_cost/cost.png) | Work, array payload, and latency |
 | Paired seed comparison | [CSV](fashion_mnist/baseline_comparison/paired_accuracy.csv), [summary](fashion_mnist/baseline_comparison/summary.json) | [Chart](fashion_mnist/baseline_comparison/paired_accuracy.png) | Variation across ten matched seeds |
+| Single-weight score fidelity | [CSV](fashion_mnist/score_fidelity/single_removals.csv) · [Summary](fashion_mnist/score_fidelity/summary.json) | [Chart](fashion_mnist/score_fidelity/single_removals.png) | Ranking agreement with measured loss changes |
 
 The [claim and decision rule](fashion_mnist/baseline_comparison/claim.md) explain how to interpret the paired comparison. The [main README](../README.md) shows how to reproduce each result.
