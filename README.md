@@ -27,7 +27,7 @@ Change masks between training steps. Each mask change or optimizer update create
 
 ## Part 2 training baseline
 
-Run the NumPy-only training loop from the repository root.
+Run the default spiral baseline from the repository root. Both dataset entry points share the training loop in `sparseml/training.py`.
 
 ```sh
 python -m sparseml.train
@@ -50,8 +50,26 @@ Use independent zero-mean weights. For each preactivation, the expected second m
 | 50 | 0.000284 | 100.00% | 0.000266 | 100.00% |
 | 100 | 0.000060 | 100.00% | 0.000055 | 100.00% |
 
-[Full per-epoch learning curve](results/part2_learning_curve.csv). The 100-epoch run completed all 1,900 mini-batch updates with finite logits, loss, active gradients, and weights. The accuracy is for this synthetic benchmark and seed.
+[Per-epoch metrics](results/spiral/learning_curve.csv) and [learning curve plot](results/spiral/learning_curve.png). The 100-epoch run completed all 1,900 mini-batch updates with finite logits, loss, active gradients, and weights. The accuracy is for this synthetic benchmark and seed.
 
 ### Adam after revival
 
 The mask blocks the forward contribution and the weight gradient. Adam also clears stale first and second moments and resets the bias-correction step count for each changed coordinate. A revived coordinate therefore takes the same update as a fresh Adam coordinate receiving the same gradient. Other coordinates retain their optimizer state. The revival test covers a prune-and-revive cycle between calls to `step()`.
+
+### Fashion-MNIST baseline
+
+Train on real 28×28 grayscale clothing images with the same NumPy engine and Adam. Use a directory containing `train-images-idx3-ubyte.gz`, `train-labels-idx1-ubyte.gz`, `t10k-images-idx3-ubyte.gz`, and `t10k-labels-idx1-ubyte.gz`.
+
+```sh
+python -m sparseml.train_fashion_mnist --fashion-mnist-dir /path/to/fashion-mnist
+```
+
+The run used the four files in the local `aqua-self-pruning-network` reference project. Their SHA-256 hashes matched that project's dataset manifest. The loader flattens the pixels and scales them to [0, 1]. Seed 7 selects 12,000 training and 2,000 disjoint validation images from the official training split. The 784 → 64 → 10 MLP uses a ReLU hidden layer, Adam at 0.001, batches of up to 128, and 20 epochs. The official 10,000-image test split is evaluated after training.
+
+| Split | Final loss | Final accuracy |
+| --- | ---: | ---: |
+| Training | 0.2916 | 89.66% |
+| Validation | 0.3867 | 86.20% |
+| Official test | 0.4347 | 84.51% |
+
+Training completed all 1,880 updates with finite values. [Per-epoch metrics](results/fashion_mnist/learning_curve.csv) and [learning curve plot](results/fashion_mnist/learning_curve.png).
