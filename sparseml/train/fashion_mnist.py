@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from .datasets import load_fashion_mnist
-from .layers import fashion_mlp
-from .training import evaluate, fit, report_history
+from ..nn.layers import fashion_mlp
+from .loop import evaluate, fit, report_history
 
 
 def main():

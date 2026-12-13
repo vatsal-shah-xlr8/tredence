@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .layers import spiral_mlp
-from .training import fit, report_history
+from ..nn.layers import spiral_mlp
+from .loop import fit, report_history
 
 
 def make_spirals(points_per_class, rng):

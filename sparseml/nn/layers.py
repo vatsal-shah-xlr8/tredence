@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .pruning import Parameter
+from ..engine.parameter import Parameter
 
 
 class Linear:

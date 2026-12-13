@@ -7,9 +7,10 @@ from pathlib import Path
 import numpy as np
 
 from .datasets import load_fashion_mnist
-from .layers import Linear, fashion_mlp
-from .prune import cubic_budget, fisher_scores, prune_to_count
-from .training import evaluate, fit, report_history
+from ..nn.layers import Linear, fashion_mlp
+from ..prune.criteria import fisher_scores
+from ..prune.policy import cubic_budget, prune_to_count
+from .loop import evaluate, fit, report_history
 
 
 def train_run(method, args, sparsity):

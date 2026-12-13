@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from sparseml.sparse_inference import SparseLinear
+from sparseml.nn.sparse_inference import SparseLinear
 
 
 class SparseInferenceTests(unittest.TestCase):

@@ -8,9 +8,9 @@ import time
 
 import numpy as np
 
-from .layers import Linear
-from .sparse_inference import SparseLinear
-from .train_pruned_fashion_mnist import train_run, training_parser, validate_schedule
+from ..nn.layers import Linear
+from ..nn.sparse_inference import SparseLinear
+from .pruned_fashion_mnist import train_run, training_parser, validate_schedule
 
 
 def measure_latency(paths, examples, warmup, repeats, calls):

@@ -3,8 +3,8 @@ import unittest
 import numpy as np
 
 from sparseml import Parameter
-from sparseml.optim import Adam
-from sparseml.train import train
+from sparseml.nn.optim import Adam
+from sparseml.train.spiral import train
 
 
 def update(optimizer, parameter, gradient):

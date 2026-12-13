@@ -3,9 +3,10 @@ import unittest
 import numpy as np
 
 from sparseml import Tensor, softmax_cross_entropy
-from sparseml.layers import Linear, ReLU, Sequential
-from sparseml.optim import Adam
-from sparseml.prune import cubic_budget, empirical_fisher, prune_to_count
+from sparseml.nn.layers import Linear, ReLU, Sequential
+from sparseml.nn.optim import Adam
+from sparseml.prune.criteria import empirical_fisher
+from sparseml.prune.policy import cubic_budget, prune_to_count
 
 
 class PruningTests(unittest.TestCase):

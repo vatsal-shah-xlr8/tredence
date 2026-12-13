@@ -2,7 +2,7 @@
 
 import csv
 
-from .train_pruned_fashion_mnist import run, training_parser, validate_schedule
+from .pruned_fashion_mnist import run, training_parser, validate_schedule
 
 
 def main():

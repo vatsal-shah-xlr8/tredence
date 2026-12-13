@@ -1,4 +1,4 @@
-"""Adam for the mask-aware parameters defined in Part 1."""
+"""Momentum SGD and Adam for mask-aware parameters."""
 
 from dataclasses import dataclass
 
@@ -72,3 +72,34 @@ class Adam:
             if values is not None:
                 parameter._replace(values)
         self._states = [state for state, _ in updates]
+
+
+class SGD:
+    """Momentum SGD with independent velocity for each parameter coordinate."""
+
+    def __init__(self, parameters, learning_rate=0.1, momentum=0.9):
+        self.parameters = tuple(parameters)
+        if len(set(self.parameters)) != len(self.parameters):
+            raise ValueError("Each parameter must appear only once.")
+        if not np.isfinite(learning_rate) or learning_rate <= 0 or not 0 <= momentum < 1:
+            raise ValueError("Use a positive finite learning rate and momentum in [0, 1).")
+        self.learning_rate = learning_rate
+        self.momentum = momentum
+        self._velocities = [np.zeros_like(p.data) for p in self.parameters]
+        self._revisions = [p._revisions.copy() for p in self.parameters]
+
+    def zero_grad(self):
+        for parameter in self.parameters:
+            parameter._leaf.grad = None
+
+    def step(self):
+        for parameter, velocity, revisions in zip(
+            self.parameters, self._velocities, self._revisions
+        ):
+            mask = parameter.mask
+            velocity[(revisions != parameter._revisions) | ~mask] = 0
+            revisions[...] = parameter._revisions
+            if parameter.grad is None:
+                continue
+            velocity[mask] = self.momentum * velocity[mask] + parameter.grad[mask]
+            parameter._replace(np.where(mask, parameter.data - self.learning_rate * velocity, 0))

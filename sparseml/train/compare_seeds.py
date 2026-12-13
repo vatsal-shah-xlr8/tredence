@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 
-from .train_pruned_fashion_mnist import run, training_parser, validate_schedule
+from .pruned_fashion_mnist import run, training_parser, validate_schedule
 
 SEEDS = tuple(range(10, 20))
 TARGET = 0.90

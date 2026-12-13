@@ -4,8 +4,8 @@ import csv
 
 import numpy as np
 
-from .autodiff import Tensor, softmax_cross_entropy
-from .optim import Adam
+from ..engine.autodiff import Tensor, softmax_cross_entropy
+from ..nn.optim import Adam
 
 
 def evaluate(model, dataset):
