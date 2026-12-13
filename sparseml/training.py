@@ -18,7 +18,7 @@ def evaluate(model, dataset):
     return loss, accuracy
 
 
-def fit(model, training, validation, rng, epochs, batch_size, learning_rate):
+def fit(model, training, validation, rng, epochs, batch_size, learning_rate, *, after_epoch=None):
     if epochs <= 0 or batch_size <= 0:
         raise ValueError("Epochs and batch size must be positive.")
     features, labels = training
@@ -39,6 +39,7 @@ def fit(model, training, validation, rng, epochs, batch_size, learning_rate):
                 loss.backward()
                 optimizer.step()
 
+        extra_metrics = after_epoch(epoch) if after_epoch is not None else {}
         train_loss, train_accuracy = evaluate(model, training)
         val_loss, val_accuracy = evaluate(model, validation)
         history.append({
@@ -47,6 +48,7 @@ def fit(model, training, validation, rng, epochs, batch_size, learning_rate):
             "train_accuracy": train_accuracy,
             "validation_loss": val_loss,
             "validation_accuracy": val_accuracy,
+            **extra_metrics,
         })
     return history
 

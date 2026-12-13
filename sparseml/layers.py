@@ -48,3 +48,12 @@ def spiral_mlp(rng):
         ReLU(),
         Linear(32, 2, rng),
     )
+
+
+def fashion_mlp(rng):
+    """The shared dense and pruned Fashion-MNIST architecture."""
+    return Sequential(
+        Linear(784, 64, rng, followed_by_relu=True),
+        ReLU(),
+        Linear(64, 10, rng),
+    )

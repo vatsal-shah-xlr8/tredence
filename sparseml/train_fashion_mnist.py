@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from .datasets import load_fashion_mnist
-from .layers import Linear, ReLU, Sequential
+from .layers import fashion_mlp
 from .training import evaluate, fit, report_history
 
 
@@ -24,7 +24,7 @@ def main():
 
     rng = np.random.default_rng(args.seed)
     training, validation, test = load_fashion_mnist(args.fashion_mnist_dir, rng)
-    model = Sequential(Linear(784, 64, rng, followed_by_relu=True), ReLU(), Linear(64, 10, rng))
+    model = fashion_mlp(rng)
     history = fit(model, training, validation, rng, args.epochs, args.batch_size, args.learning_rate)
     test_loss, test_accuracy = evaluate(model, test)
     print(f"Official test set | loss {test_loss:.4f} | accuracy {test_accuracy:.2%}")

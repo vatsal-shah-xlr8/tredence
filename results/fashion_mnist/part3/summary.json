@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "seed": 7,
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "first_prune": 3,
+    "last_prune": 15,
+    "target_sparsity": 0.9
+  },
+  "results": {
+    "dense": {
+      "test_loss": 0.4347492969957735,
+      "test_accuracy": 0.8451,
+      "total_weights": 50816,
+      "masked_weights": 0,
+      "exact_zero_weights": 0,
+      "sparsity": 0.0,
+      "accuracy_cost_pp": 0.0,
+      "accuracy_retained": 1.0
+    },
+    "magnitude": {
+      "test_loss": 0.4482612402160372,
+      "test_accuracy": 0.8421,
+      "total_weights": 50816,
+      "masked_weights": 45735,
+      "exact_zero_weights": 45735,
+      "sparsity": 0.9000118073047859,
+      "accuracy_cost_pp": 0.30000000000000027,
+      "accuracy_retained": 0.9964501242456514
+    },
+    "fisher": {
+      "test_loss": 0.453812136784051,
+      "test_accuracy": 0.8387,
+      "total_weights": 50816,
+      "masked_weights": 45735,
+      "exact_zero_weights": 45735,
+      "sparsity": 0.9000118073047859,
+      "accuracy_cost_pp": 0.6399999999999961,
+      "accuracy_retained": 0.9924269317240564
+    }
+  }
+}
