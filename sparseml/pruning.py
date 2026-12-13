@@ -1,4 +1,4 @@
-"""Parameter masks, global magnitude pruning, and momentum SGD."""
+"""Parameter masks and momentum SGD."""
 
 import numpy as np
 
@@ -81,28 +81,3 @@ class SGD:
                 continue
             velocity[mask] = self.momentum * velocity[mask] + parameter.grad[mask]
             parameter._replace(np.where(mask, parameter.data - self.learning_rate * velocity, 0))
-
-
-def prune_to_sparsity(parameters, sparsity):
-    """Remove the smallest active magnitudes to reach floor(sparsity * total)."""
-    if not 0 <= sparsity <= 1:
-        raise ValueError("Sparsity must be in [0, 1].")
-    parameters = tuple(parameters)
-    if not parameters:
-        return
-    if len(set(parameters)) != len(parameters):
-        raise ValueError("Each parameter must appear only once.")
-    masks = np.concatenate([p.mask.ravel() for p in parameters])
-    count = int(sparsity * masks.size) - np.count_nonzero(~masks)
-    if count <= 0:
-        return
-    active = np.flatnonzero(masks)
-    magnitudes = np.concatenate([np.abs(p.data).ravel() for p in parameters])
-    order = np.argsort(magnitudes[active], kind="stable")
-    masks[active[order[:count]]] = False
-
-    offset = 0
-    for parameter in parameters:
-        size = parameter.data.size
-        parameter.set_mask(masks[offset:offset + size].reshape(parameter.data.shape))
-        offset += size

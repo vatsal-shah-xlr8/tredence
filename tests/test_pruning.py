@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from sparseml import Parameter, SGD, prune_to_sparsity
+from sparseml import Parameter, SGD
 
 
 class PruningTests(unittest.TestCase):
@@ -79,16 +79,6 @@ class PruningTests(unittest.TestCase):
         old_loss.backward()
         np.testing.assert_array_equal(previous.grad, [4., 6.])
         np.testing.assert_array_equal(parameter.grad, [0., 1.])
-
-    def test_global_pruning_counts_connections(self):
-        first = Parameter([[2., 0.], [-1., 4.]])
-        second = Parameter([1., 5., 7., 3.])
-        prune_to_sparsity([first, second], 0.75)
-        np.testing.assert_array_equal(first.mask, [[False, False], [False, False]])
-        np.testing.assert_array_equal(second.mask, [False, True, True, False])
-        self.assertEqual(np.count_nonzero(first.data) + np.count_nonzero(second.data), 2)
-        prune_to_sparsity([first, second], 0.75)
-        np.testing.assert_array_equal(second.mask, [False, True, True, False])
 
 
 if __name__ == "__main__":

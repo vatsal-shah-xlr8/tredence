@@ -21,6 +21,6 @@ python -m unittest discover -s tests -v
 
 ## Masking and momentum
 
-A parameter's trainable leaf is used through `parameter.tensor()`. A false mask entry gives an effective value of zero and a zero derivative with respect to the underlying weight. `prune_to_sparsity` applies global magnitude pruning across the parameters passed to it.
+A parameter's trainable leaf is used through `parameter.tensor()`. A false mask entry gives an effective value of zero and a zero derivative with respect to the underlying weight. Use `parameter.set_mask(...)` to choose which connections are active.
 
 Change masks between training steps. Each mask change or optimizer update creates a fresh leaf. Existing graphs keep their forward values and can backpropagate into their own leaves. Revival starts the weight at zero and clears its momentum before the next update. Momentum SGD tracks per-coordinate mask changes, including prune-and-revive cycles that happen between optimizer steps.
